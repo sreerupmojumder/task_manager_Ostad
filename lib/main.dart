@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:task_manager_ostad_m12/screens/main_nav_screen.dart';
 import 'package:task_manager_ostad_m12/screens/splash_screen.dart';
 
 void main() {
@@ -25,7 +26,7 @@ class MyApp extends StatelessWidget {
             fontSize: 14,
             fontWeight: FontWeight.bold,
           ),
-          
+
           titleSmall: TextStyle(color: Colors.grey.shade600, fontSize: 14),
         ),
         floatingActionButtonTheme: FloatingActionButtonThemeData(
@@ -39,7 +40,7 @@ class MyApp extends StatelessWidget {
 
         colorScheme: .fromSeed(seedColor: Colors.green),
       ),
-      home: SplashScreen(),
+      home: MainNavScreen(),
     );
   }
 }

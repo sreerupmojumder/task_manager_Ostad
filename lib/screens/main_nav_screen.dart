@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:task_manager_ostad_m12/screens/new_task_screen.dart';
 
 class MainNavScreen extends StatefulWidget {
   const MainNavScreen({super.key});
@@ -11,7 +12,7 @@ class _MainNavScreenState extends State<MainNavScreen> {
   int selectedIndex = 0;
 
   List screens = [
-    Center(child: Text('Task')),
+    NewTaskScreen(),
     Center(child: Text('Category')),
     Center(child: Text('Calendar')),
     Center(child: Text('Profile')),
@@ -28,7 +29,10 @@ class _MainNavScreenState extends State<MainNavScreen> {
         leading: Icon(Icons.menu, size: 40),
         title: Text('All Tasks', style: TextStyle(fontSize: 18)),
         actions: [
-          Padding(padding: const EdgeInsets.all(20), child: Icon(Icons.search)),
+          Padding(
+            padding: const EdgeInsets.all(20),
+            child: Icon(Icons.search, size: 26),
+          ),
         ],
       ),
       bottomNavigationBar: NavigationBar(
