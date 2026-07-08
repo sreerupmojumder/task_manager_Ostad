@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 
 class CustomTextField extends StatelessWidget {
   final String hintText;
-  const CustomTextField({super.key, required this.hintText});
+  final int maxLine;
+  const CustomTextField({super.key, required this.hintText, this.maxLine = 1});
 
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+      maxLines: maxLine,
       decoration: InputDecoration(
         hintText: hintText,
 
