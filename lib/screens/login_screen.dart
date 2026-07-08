@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:task_manager_ostad_m12/data/model/api_response.dart';
+import 'package:task_manager_ostad_m12/data/service/api_caller.dart';
 import 'package:task_manager_ostad_m12/screens/forget_password_screen.dart';
+import 'package:task_manager_ostad_m12/screens/main_nav_screen.dart';
 import 'package:task_manager_ostad_m12/screens/sign_up_screen.dart';
+import 'package:task_manager_ostad_m12/utils/urls.dart';
 import 'package:task_manager_ostad_m12/widgets/custom_icon_button.dart';
 import 'package:task_manager_ostad_m12/widgets/custom_text_field.dart';
 
@@ -15,6 +19,31 @@ class _LoginScreenState extends State<LoginScreen> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
+
+  Future<void> login() async {
+    final ApiResponse response = await ApiCaller.postRequest(
+      url: Urls.loginURL,
+      body: {
+        "email": _emailController.text,
+        "password": _passwordController.text,
+      },
+    );
+
+    if (response.isSuccess) {
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (context) => MainNavScreen()),
+      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Login Success...')));
+    } else {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(response.responseData['data'])));
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -46,7 +75,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   CustomIconButton(
                     onTap: () {
                       if (_formKey.currentState!.validate()) {
-                        
+                        login();
                       }
                     },
                   ),

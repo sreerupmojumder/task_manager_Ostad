@@ -7,6 +7,9 @@ class ApiCaller {
   static Future<ApiResponse> getRequest({required String url}) async {
     Response response = await get(Uri.parse(url), headers: {'token': ''});
 
+    print('URL === : $url');
+    print('Body ===: ${response.body}');
+
     if (response.statusCode == 200) {
       return ApiResponse(
         responseCode: response.statusCode,
@@ -29,7 +32,11 @@ class ApiCaller {
   }) async {
     Response response = await post(
       Uri.parse(url),
-      headers: {'token': ''},
+      headers: {
+        'token': '',
+        'content-type': 'application/json',
+        'Accept': 'application/json',
+      },
       body: body != null ? jsonEncode(body) : null,
     );
 

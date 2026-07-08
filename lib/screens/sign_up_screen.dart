@@ -1,4 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:task_manager_ostad_m12/data/model/api_response.dart';
+import 'package:task_manager_ostad_m12/data/service/api_caller.dart';
+import 'package:task_manager_ostad_m12/screens/login_screen.dart';
+import 'package:task_manager_ostad_m12/utils/urls.dart';
 import 'package:task_manager_ostad_m12/widgets/custom_icon_button.dart';
 import 'package:task_manager_ostad_m12/widgets/custom_text_field.dart';
 
@@ -11,12 +15,38 @@ class SignUpScreen extends StatefulWidget {
 
 class _SignUpScreenState extends State<SignUpScreen> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
-  final TextEditingController _emailController = TextEditingController();
-  final TextEditingController _firstNameController = TextEditingController();
-  final TextEditingController _lastNameController = TextEditingController();
-  final TextEditingController _mobileController = TextEditingController();
-  final TextEditingController _passwordController = TextEditingController();
+  final TextEditingController emailController = TextEditingController();
+  final TextEditingController firstNameController = TextEditingController();
+  final TextEditingController lastNameController = TextEditingController();
+  final TextEditingController mobileController = TextEditingController();
+  final TextEditingController passwordController = TextEditingController();
 
+  Future<void> signUp() async {
+    final ApiResponse response = await ApiCaller.postRequest(
+      url: Urls.signUpURL,
+      body: {
+        "email": emailController.text,
+        "firstName": firstNameController.text,
+        "lastName": lastNameController.text,
+        "mobile": mobileController.text,
+        "password": passwordController.text,
+      },
+    );
+
+    if (response.isSuccess) {
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (context) => LoginScreen()),
+      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Sign Up Success...')));
+    } else {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(response.responseData['data'])));
+    }
+  }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -37,32 +67,34 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   SizedBox(height: 15),
                   CustomTextField(
                     hintText: 'Email',
-                    controller: _emailController,
+                    controller: emailController,
                   ),
                   SizedBox(height: 10),
                   CustomTextField(
                     hintText: 'First Name',
-                    controller: _firstNameController,
+                    controller: firstNameController,
                   ),
                   SizedBox(height: 10),
                   CustomTextField(
                     hintText: 'Last Name',
-                    controller: _lastNameController,
+                    controller: lastNameController,
                   ),
                   SizedBox(height: 10),
                   CustomTextField(
                     hintText: 'Mobile',
-                    controller: _mobileController,
+                    controller: mobileController,
                   ),
                   SizedBox(height: 10),
                   CustomTextField(
                     hintText: 'Password',
-                    controller: _passwordController,
+                    controller: passwordController,
                   ),
                   SizedBox(height: 15),
                   CustomIconButton(
                     onTap: () {
-                      if (_formKey.currentState!.validate()) {}
+                      if (_formKey.currentState!.validate()) {
+                        signUp();
+                      }
                     },
                   ),
                   SizedBox(height: 25),
