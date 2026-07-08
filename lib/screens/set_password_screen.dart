@@ -11,6 +11,10 @@ class SetPasswordScreen extends StatefulWidget {
 }
 
 class _SetPasswordScreenState extends State<SetPasswordScreen> {
+  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+  final TextEditingController _passwordController = TextEditingController();
+  final TextEditingController _confirmPasswordController =
+      TextEditingController();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -32,11 +36,21 @@ class _SetPasswordScreenState extends State<SetPasswordScreen> {
                   style: Theme.of(context).textTheme.titleSmall,
                 ),
                 SizedBox(height: 15),
-                CustomTextField(hintText: 'Password'),
+                CustomTextField(
+                  hintText: 'Password',
+                  controller: _passwordController,
+                ),
                 SizedBox(height: 10),
-                CustomTextField(hintText: 'Confirm Password'),
+                CustomTextField(
+                  hintText: 'Confirm Password',
+                  controller: _confirmPasswordController,
+                ),
                 SizedBox(height: 15),
-                CustomIconButton(onTap: () {}),
+                CustomIconButton(
+                  onTap: () {
+                    if (_formKey.currentState!.validate()) {}
+                  },
+                ),
                 SizedBox(height: 45),
 
                 Row(

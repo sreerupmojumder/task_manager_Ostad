@@ -10,6 +10,8 @@ class ForgetPasswordScreen extends StatefulWidget {
 }
 
 class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
+  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+  final TextEditingController _emailController = TextEditingController();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -18,47 +20,52 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
         child: Padding(
           padding: const EdgeInsets.only(left: 30, right: 30),
           child: SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: .start,
-              children: [
-                Text(
-                  'Your Email Address',
-                  style: Theme.of(context).textTheme.headlineLarge,
-                ),
-                SizedBox(height: 10),
-                Text(
-                  'A 6-digit verification pin will send to your email address.',
-                  style: Theme.of(context).textTheme.titleSmall,
-                ),
-                SizedBox(height: 15),
-                CustomTextField(hintText: 'Email'),
-                SizedBox(height: 15),
-                CustomIconButton(onTap: () {}),
-                SizedBox(height: 45),
-
-                Row(
-                  mainAxisAlignment: .center,
-                  children: [
-                    Text(
-                      "Have account?",
-                      style: Theme.of(context).textTheme.titleMedium,
-                    ),
-                    TextButton(
-                      onPressed: () {
-                        Navigator.pop(context);
-                      },
-                      child: Text(
-                        "Sign in",
-                        style: TextStyle(
-                          color: Colors.green,
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
+            child: Form(
+              key: _formKey,
+              child: Column(
+                crossAxisAlignment: .start,
+                children: [
+                  Text(
+                    'Your Email Address',
+                    style: Theme.of(context).textTheme.headlineLarge,
+                  ),
+                  SizedBox(height: 10),
+                  Text(
+                    'A 6-digit verification pin will send to your email address.',
+                    style: Theme.of(context).textTheme.titleSmall,
+                  ),
+                  SizedBox(height: 15),
+                  CustomTextField(hintText: 'Email', controller: _emailController,),
+                  SizedBox(height: 15),
+                  CustomIconButton(onTap: () {
+                     if (_formKey.currentState!.validate()) {}
+                  }),
+                  SizedBox(height: 45),
+              
+                  Row(
+                    mainAxisAlignment: .center,
+                    children: [
+                      Text(
+                        "Have account?",
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
+                      TextButton(
+                        onPressed: () {
+                          Navigator.pop(context);
+                        },
+                        child: Text(
+                          "Sign in",
+                          style: TextStyle(
+                            color: Colors.green,
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                       ),
-                    ),
-                  ],
-                ),
-              ],
+                    ],
+                  ),
+                ],
+              ),
             ),
           ),
         ),

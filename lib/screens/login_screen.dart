@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:task_manager_ostad_m12/screens/add_new_task_screen.dart';
 import 'package:task_manager_ostad_m12/screens/forget_password_screen.dart';
-import 'package:task_manager_ostad_m12/screens/set_password_screen.dart';
 import 'package:task_manager_ostad_m12/screens/sign_up_screen.dart';
 import 'package:task_manager_ostad_m12/widgets/custom_icon_button.dart';
 import 'package:task_manager_ostad_m12/widgets/custom_text_field.dart';
@@ -14,6 +12,9 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
+  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+  final TextEditingController _emailController = TextEditingController();
+  final TextEditingController _passwordController = TextEditingController();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -22,71 +23,77 @@ class _LoginScreenState extends State<LoginScreen> {
         child: Padding(
           padding: const EdgeInsets.only(left: 30, right: 30),
           child: SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: .start,
-              children: [
-                Text(
-                  'Get Started With',
-                  style: Theme.of(context).textTheme.headlineLarge,
-                ),
-                SizedBox(height: 15),
-                CustomTextField(hintText: 'Email'),
-                SizedBox(height: 10),
-                CustomTextField(hintText: 'Password'),
-                SizedBox(height: 15),
-                CustomIconButton(
-                  onTap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => AddNewTaskScreen(),
-                      ),
-                    );
-                  },
-                ),
-                SizedBox(height: 45),
-                Center(
-                  child: TextButton(
-                    onPressed: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => ForgetPasswordScreen(),
-                        ),
-                      );
-                    },
-                    child: Text('Forget Password?'),
+            child: Form(
+              key: _formKey,
+              child: Column(
+                crossAxisAlignment: .start,
+                children: [
+                  Text(
+                    'Get Started With',
+                    style: Theme.of(context).textTheme.headlineLarge,
                   ),
-                ),
-
-                Row(
-                  mainAxisAlignment: .center,
-                  children: [
-                    Text(
-                      "Don't have an account?",
-                      style: Theme.of(context).textTheme.titleMedium,
-                    ),
-                    TextButton(
+                  SizedBox(height: 15),
+                  CustomTextField(
+                    hintText: 'Email',
+                    controller: _emailController,
+                  ),
+                  SizedBox(height: 10),
+                  CustomTextField(
+                    hintText: 'Password',
+                    controller: _passwordController,
+                  ),
+                  SizedBox(height: 15),
+                  CustomIconButton(
+                    onTap: () {
+                      if (_formKey.currentState!.validate()) {
+                        
+                      }
+                    },
+                  ),
+                  SizedBox(height: 45),
+                  Center(
+                    child: TextButton(
                       onPressed: () {
                         Navigator.push(
                           context,
                           MaterialPageRoute(
-                            builder: (context) => SignUpScreen(),
+                            builder: (context) => ForgetPasswordScreen(),
                           ),
                         );
                       },
-                      child: Text(
-                        "Sign up",
-                        style: TextStyle(
-                          color: Colors.green,
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
+                      child: Text('Forget Password?'),
+                    ),
+                  ),
+
+                  Row(
+                    mainAxisAlignment: .center,
+                    children: [
+                      Text(
+                        "Don't have an account?",
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
+                      TextButton(
+                        onPressed: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => SignUpScreen(),
+                            ),
+                          );
+                        },
+                        child: Text(
+                          "Sign up",
+                          style: TextStyle(
+                            color: Colors.green,
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                       ),
-                    ),
-                  ],
-                ),
-              ],
+                    ],
+                  ),
+                ],
+              ),
             ),
           ),
         ),
