@@ -25,6 +25,7 @@ class MyApp extends StatelessWidget {
             fontSize: 14,
             fontWeight: FontWeight.bold,
           ),
+          
           titleSmall: TextStyle(color: Colors.grey.shade600, fontSize: 14),
         ),
         floatingActionButtonTheme: FloatingActionButtonThemeData(
@@ -33,6 +34,8 @@ class MyApp extends StatelessWidget {
           iconSize: 22,
           shape: CircleBorder(),
         ),
+
+        iconTheme: IconThemeData(color: Colors.white),
 
         colorScheme: .fromSeed(seedColor: Colors.green),
       ),

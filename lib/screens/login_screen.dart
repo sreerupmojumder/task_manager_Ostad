@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:task_manager_ostad_m12/widgets/custom_icon_button.dart';
+import 'package:task_manager_ostad_m12/widgets/custom_text_field.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -11,7 +13,53 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Text('Login Screen'),
+      backgroundColor: Colors.grey.shade100,
+      body: Padding(
+        padding: const EdgeInsets.only(left: 30, right: 30, top: 130),
+        child: Column(
+          crossAxisAlignment: .start,
+          children: [
+            Text(
+              'Get Started With',
+              style: Theme.of(context).textTheme.headlineLarge,
+            ),
+            SizedBox(height: 15),
+            CustomTextField(hintText: 'Email'),
+            SizedBox(height: 10),
+            CustomTextField(hintText: 'Password'),
+            SizedBox(height: 15),
+            CustomIconButton(onTap: () {}),
+            SizedBox(height: 45),
+            Center(
+              child: TextButton(
+                onPressed: () {},
+                child: Text('Forget Password?'),
+              ),
+            ),
+
+            Row(
+              mainAxisAlignment: .center,
+              children: [
+                Text(
+                  "Don't have an account?",
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+                TextButton(
+                  onPressed: () {},
+                  child: Text(
+                    "Sign up",
+                    style: TextStyle(
+                      color: Colors.green,
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
