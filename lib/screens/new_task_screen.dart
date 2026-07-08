@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:task_manager_ostad_m12/screens/add_new_task_screen.dart';
 import 'package:task_manager_ostad_m12/widgets/task_card_model.dart';
 import 'package:task_manager_ostad_m12/widgets/task_count_by_status.dart';
 
@@ -9,7 +10,12 @@ class NewTaskScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       floatingActionButton: FloatingActionButton(
-        onPressed: () {},
+        onPressed: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => AddNewTaskScreen()),
+          );
+        },
         child: Icon(Icons.add, color: Colors.white, size: 25),
       ),
       body: Padding(

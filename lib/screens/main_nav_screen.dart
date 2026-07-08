@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:task_manager_ostad_m12/screens/categories_screen.dart';
 import 'package:task_manager_ostad_m12/screens/new_task_screen.dart';
 
 class MainNavScreen extends StatefulWidget {
@@ -13,7 +14,7 @@ class _MainNavScreenState extends State<MainNavScreen> {
 
   List screens = [
     NewTaskScreen(),
-    Center(child: Text('Category')),
+    CategoriesScreen(),
     Center(child: Text('Calendar')),
     Center(child: Text('Profile')),
   ];
