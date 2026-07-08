@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:task_manager_ostad_m12/screens/sign_up_screen.dart';
 import 'package:task_manager_ostad_m12/widgets/custom_icon_button.dart';
 import 'package:task_manager_ostad_m12/widgets/custom_text_field.dart';
 
@@ -13,7 +14,7 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.grey.shade100,
+      backgroundColor: Colors.white,
       body: Padding(
         padding: const EdgeInsets.only(left: 30, right: 30, top: 130),
         child: Column(
@@ -45,7 +46,12 @@ class _LoginScreenState extends State<LoginScreen> {
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
                 TextButton(
-                  onPressed: () {},
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (context) => SignUpScreen()),
+                    );
+                  },
                   child: Text(
                     "Sign up",
                     style: TextStyle(
