@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:task_manager_ostad_m12/controller/auth_controller.dart';
 import 'package:task_manager_ostad_m12/data/model/api_response.dart';
+import 'package:task_manager_ostad_m12/data/model/user_model.dart';
 import 'package:task_manager_ostad_m12/data/service/api_caller.dart';
 import 'package:task_manager_ostad_m12/screens/forget_password_screen.dart';
 import 'package:task_manager_ostad_m12/screens/main_nav_screen.dart';
@@ -24,12 +26,15 @@ class _LoginScreenState extends State<LoginScreen> {
     final ApiResponse response = await ApiCaller.postRequest(
       url: Urls.loginURL,
       body: {
-        "email": _emailController.text,
-        "password": _passwordController.text,
+        "email": _emailController.text.toString().trim(),
+        "password": _passwordController.text.toString().trim(),
       },
     );
 
     if (response.isSuccess) {
+      UserModel model = UserModel.fromJson(response.responseData['data']);
+      String accessToken = response.responseData['token'];
+      AuthController.saveUserData(model, accessToken);
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(builder: (context) => MainNavScreen()),

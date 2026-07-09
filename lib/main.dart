@@ -40,7 +40,7 @@ class MyApp extends StatelessWidget {
 
         colorScheme: .fromSeed(seedColor: Colors.green),
       ),
-      home: MainNavScreen(),
+      home: SplashScreen(),
     );
   }
 }

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:task_manager_ostad_m12/controller/auth_controller.dart';
 import 'package:task_manager_ostad_m12/screens/login_screen.dart';
+import 'package:task_manager_ostad_m12/screens/main_nav_screen.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -12,10 +14,16 @@ class _SplashScreenState extends State<SplashScreen> {
   Future<void> moveToNextScreen() async {
     Future.delayed(Duration(seconds: 5));
 
-    Navigator.pushReplacement(
-      context,
-      MaterialPageRoute(builder: (context) => LoginScreen()),
-    );
+    await AuthController.getUserData();
+    bool isLogin = await AuthController.isUserLogin();
+     if(isLogin){
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>MainNavScreen()));
+
+    }else{
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginScreen()));
+
+    }
+
   }
 
   @override
