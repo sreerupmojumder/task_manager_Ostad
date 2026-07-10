@@ -20,7 +20,7 @@ class _AddNewTaskScreenState extends State<AddNewTaskScreen> {
 
   Future<void> _addNewTask() async {
     final ApiResponse response = await ApiCaller.postRequest(
-      url: Urls.addTaskUrl,
+      url: Urls.addTaskURL,
       body: {
         "title": _titleController.text,
         "description": _descriptionController.text,

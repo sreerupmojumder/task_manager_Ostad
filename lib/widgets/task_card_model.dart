@@ -24,7 +24,7 @@ class TaskCardModel extends StatefulWidget {
 class _TaskCardModelState extends State<TaskCardModel> {
   Future<void> deleteTask() async {
     final ApiResponse response = await ApiCaller.getRequest(
-      url: Urls.deleteTaskUrl(widget.taskModel.sId.toString()),
+      url: Urls.deleteTaskURL(widget.taskModel.sId.toString()),
     );
     if (response.isSuccess) {
       widget.refreshParent!();

@@ -1,5 +1,3 @@
-
-
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -50,5 +48,11 @@ class AuthController {
       context,
       MaterialPageRoute(builder: (context) => LoginScreen()),
     );
+  }
+
+  static Future<void> updateUserData(UserModel user) async {
+    SharedPreferences sharedPreferences = await SharedPreferences.getInstance();
+
+    sharedPreferences.setString('user-data', jsonEncode(user.toJson()));
   }
 }
