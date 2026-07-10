@@ -107,7 +107,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 ],
               ),
               SizedBox(height: 30),
-              CustomTextField(hintText: 'Email', controller: emailController),
+              CustomTextField(
+                hintText: 'Email',
+                controller: emailController,
+                readOnly: true,
+              ),
               SizedBox(height: 10),
               CustomTextField(
                 hintText: 'First Name',

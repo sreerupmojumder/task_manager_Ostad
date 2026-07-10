@@ -4,11 +4,13 @@ class CustomTextField extends StatelessWidget {
   final String? hintText;
   final TextEditingController? controller;
   final int? maxLine;
+  final bool readOnly;
+  final bool enabled;
   const CustomTextField({
     super.key,
     required this.hintText,
     this.maxLine,
-    this.controller,
+    this.controller, this.readOnly = false,  this.enabled = true,
   });
 
   @override
@@ -22,8 +24,10 @@ class CustomTextField extends StatelessWidget {
         }
       },
       controller: controller,
+      readOnly: readOnly,
       maxLines: maxLine,
       decoration: InputDecoration(
+        enabled: enabled,
         hintText: hintText,
         focusedErrorBorder: OutlineInputBorder(
           borderSide: BorderSide(color: Colors.green),
@@ -33,6 +37,9 @@ class CustomTextField extends StatelessWidget {
         ),
 
         enabledBorder: OutlineInputBorder(
+          borderSide: BorderSide(color: Colors.grey.shade300),
+        ),
+        disabledBorder: OutlineInputBorder(
           borderSide: BorderSide(color: Colors.grey.shade300),
         ),
         focusedBorder: OutlineInputBorder(
