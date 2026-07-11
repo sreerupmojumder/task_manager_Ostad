@@ -10,5 +10,9 @@ class Urls {
       '$baseURL/listTaskByStatus/$status';
    static String changeTaskStatusURL(String id, String status) =>
       '$baseURL/updateTaskStatus/$id/$status';
-  
+    
+  static String recoverVerifyEmail(String email) =>
+      '$baseURL/RecoverVerifyEmail/$email';
+  static String verifyOTP(String email, otp) =>
+      '$baseURL/RecoverVerifyOtp/$email/$otp';
 }

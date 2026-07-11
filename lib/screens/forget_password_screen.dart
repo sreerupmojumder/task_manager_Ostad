@@ -1,4 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:task_manager_ostad_m12/data/model/api_response.dart';
+import 'package:task_manager_ostad_m12/data/service/api_caller.dart';
+import 'package:task_manager_ostad_m12/screens/otp_screen.dart';
+import 'package:task_manager_ostad_m12/utils/urls.dart';
 import 'package:task_manager_ostad_m12/widgets/custom_icon_button.dart';
 import 'package:task_manager_ostad_m12/widgets/custom_text_field.dart';
 
@@ -12,6 +16,30 @@ class ForgetPasswordScreen extends StatefulWidget {
 class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   final TextEditingController _emailController = TextEditingController();
+
+  Future<void> emailVerify() async {
+    final ApiResponse response = await ApiCaller.postRequest(
+      url: Urls.recoverVerifyEmail(_emailController.text),
+    );
+
+    if (response.isSuccess) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Email Verify success....!')));
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) =>
+              OTPScreen(email: _emailController.text.toString()),
+        ),
+      );
+    } else {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(response.responseData['data'])));
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -35,13 +63,20 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                     style: Theme.of(context).textTheme.titleSmall,
                   ),
                   SizedBox(height: 15),
-                  CustomTextField(hintText: 'Email', controller: _emailController,),
+                  CustomTextField(
+                    hintText: 'Email',
+                    controller: _emailController,
+                  ),
                   SizedBox(height: 15),
-                  CustomIconButton(onTap: () {
-                     if (_formKey.currentState!.validate()) {}
-                  }),
+                  CustomIconButton(
+                    onTap: () {
+                      if (_formKey.currentState!.validate()) {
+                        emailVerify();
+                      }
+                    },
+                  ),
                   SizedBox(height: 45),
-              
+
                   Row(
                     mainAxisAlignment: .center,
                     children: [

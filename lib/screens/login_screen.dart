@@ -5,6 +5,7 @@ import 'package:task_manager_ostad_m12/data/model/user_model.dart';
 import 'package:task_manager_ostad_m12/data/service/api_caller.dart';
 import 'package:task_manager_ostad_m12/screens/forget_password_screen.dart';
 import 'package:task_manager_ostad_m12/screens/main_nav_screen.dart';
+import 'package:task_manager_ostad_m12/screens/otp_screen.dart';
 import 'package:task_manager_ostad_m12/screens/sign_up_screen.dart';
 import 'package:task_manager_ostad_m12/utils/urls.dart';
 import 'package:task_manager_ostad_m12/widgets/custom_icon_button.dart';
