@@ -53,7 +53,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(SnackBar(content: Text('Update success....!')));
+      ).showSnackBar(SnackBar(content: Text('Updated Success....!')));
     } else {
       ScaffoldMessenger.of(
         context,

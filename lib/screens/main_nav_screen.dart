@@ -30,24 +30,40 @@ class _MainNavScreenState extends State<MainNavScreen> {
         titleSpacing: 5,
         foregroundColor: Colors.white,
         toolbarHeight: 90,
-        leading: Icon(Icons.menu, size: 40),
+
         title: Text('All Tasks', style: TextStyle(fontSize: 18)),
         actions: [
-          Icon(Icons.search, size: 26),
           Padding(
             padding: const EdgeInsets.all(20),
             child: IconButton(
-              onPressed: () {
+              onPressed: () {},
+              icon: Icon(Icons.search, size: 26),
+            ),
+          ),
+        ],
+      ),
+      drawer: Drawer(
+        child: ListView(
+          padding: EdgeInsets.zero,
+          children: [
+            const DrawerHeader(
+              decoration: BoxDecoration(color: Colors.green),
+              child: Text('Task Manager', style: TextStyle(fontSize: 22)),
+            ),
+
+            ListTile(
+              leading: Icon(Icons.logout_outlined),
+              title: const Text('Logout'),
+              onTap: () {
                 AuthController.logOut(context);
                 Navigator.pushReplacement(
                   context,
                   MaterialPageRoute(builder: (context) => LoginScreen()),
                 );
               },
-              icon: Icon(Icons.logout, size: 26),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: selectedIndex,

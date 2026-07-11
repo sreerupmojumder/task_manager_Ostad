@@ -18,8 +18,8 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
   final TextEditingController _emailController = TextEditingController();
 
   Future<void> emailVerify() async {
-    final ApiResponse response = await ApiCaller.postRequest(
-      url: Urls.recoverVerifyEmail(_emailController.text),
+    final ApiResponse response = await ApiCaller.getRequest(
+      url: Urls.recoverVerifyEmail(_emailController.text.toString()),
     );
 
     if (response.isSuccess) {
