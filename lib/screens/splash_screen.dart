@@ -12,7 +12,7 @@ class SplashScreen extends StatefulWidget {
 
 class _SplashScreenState extends State<SplashScreen> {
   Future<void> moveToNextScreen() async {
-    Future.delayed(Duration(seconds: 5));
+   await  Future.delayed(Duration(seconds: 5));
 
     await AuthController.getUserData();
     bool isLogin = await AuthController.isUserLogin();
