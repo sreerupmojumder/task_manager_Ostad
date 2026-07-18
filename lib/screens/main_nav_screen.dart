@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:task_manager_ostad_m12/controller/auth_controller.dart';
+import 'package:task_manager_ostad_m12/pinter/test_print.dart';
+
 import 'package:task_manager_ostad_m12/screens/categories_screen.dart';
 import 'package:task_manager_ostad_m12/screens/login_screen.dart';
 import 'package:task_manager_ostad_m12/screens/new_task_screen.dart';
@@ -38,6 +40,15 @@ class _MainNavScreenState extends State<MainNavScreen> {
             child: IconButton(
               onPressed: () {},
               icon: Icon(Icons.search, size: 26),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(20),
+            child: IconButton(
+              onPressed: () {
+                
+              },
+              icon: Icon(Icons.print, size: 26),
             ),
           ),
         ],

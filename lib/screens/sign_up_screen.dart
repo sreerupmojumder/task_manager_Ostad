@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:task_manager_ostad_m12/data/model/api_response.dart';
 import 'package:task_manager_ostad_m12/data/service/api_caller.dart';
+import 'package:task_manager_ostad_m12/provider/auth_provider.dart';
 import 'package:task_manager_ostad_m12/screens/login_screen.dart';
 import 'package:task_manager_ostad_m12/utils/urls.dart';
 import 'package:task_manager_ostad_m12/widgets/custom_icon_button.dart';
@@ -22,18 +24,17 @@ class _SignUpScreenState extends State<SignUpScreen> {
   final TextEditingController passwordController = TextEditingController();
 
   Future<void> signUp() async {
-    final ApiResponse response = await ApiCaller.postRequest(
-      url: Urls.signUpURL,
-      body: {
-        "email": emailController.text,
-        "firstName": firstNameController.text,
-        "lastName": lastNameController.text,
-        "mobile": mobileController.text,
-        "password": passwordController.text,
-      },
+    final authProvider = Provider.of<AuthProvider>(context, listen: false);
+
+    bool registration = await authProvider.signUp(
+      emailController.text,
+      firstNameController.text,
+      lastNameController.text,
+      mobileController.text,
+      passwordController.text,
     );
 
-    if (response.isSuccess) {
+    if (registration) {
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(builder: (context) => LoginScreen()),
@@ -42,11 +43,12 @@ class _SignUpScreenState extends State<SignUpScreen> {
         context,
       ).showSnackBar(SnackBar(content: Text('Sign Up Success...')));
     } else {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(response.responseData['data'])));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(authProvider.errorMessage ?? 'SignUp failed')),
+      );
     }
   }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(

@@ -1,13 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:task_manager_ostad_m12/controller/auth_controller.dart';
-import 'package:task_manager_ostad_m12/data/model/api_response.dart';
-import 'package:task_manager_ostad_m12/data/model/user_model.dart';
-import 'package:task_manager_ostad_m12/data/service/api_caller.dart';
+import 'package:provider/provider.dart';
+import 'package:task_manager_ostad_m12/provider/auth_provider.dart';
 import 'package:task_manager_ostad_m12/screens/forget_password_screen.dart';
 import 'package:task_manager_ostad_m12/screens/main_nav_screen.dart';
-import 'package:task_manager_ostad_m12/screens/otp_screen.dart';
 import 'package:task_manager_ostad_m12/screens/sign_up_screen.dart';
-import 'package:task_manager_ostad_m12/utils/urls.dart';
 import 'package:task_manager_ostad_m12/widgets/custom_icon_button.dart';
 import 'package:task_manager_ostad_m12/widgets/custom_text_field.dart';
 
@@ -24,18 +20,12 @@ class _LoginScreenState extends State<LoginScreen> {
   final TextEditingController _passwordController = TextEditingController();
 
   Future<void> login() async {
-    final ApiResponse response = await ApiCaller.postRequest(
-      url: Urls.loginURL,
-      body: {
-        "email": _emailController.text.toString().trim(),
-        "password": _passwordController.text.toString().trim(),
-      },
+    final authProvider = Provider.of<AuthProvider>(context, listen: false);
+    bool signIn = await authProvider.login(
+      _emailController.text,
+      _passwordController.text,
     );
-
-    if (response.isSuccess) {
-      UserModel model = UserModel.fromJson(response.responseData['data']);
-      String accessToken = response.responseData['token'];
-      AuthController.saveUserData(model, accessToken);
+    if (signIn) {
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(builder: (context) => MainNavScreen()),
@@ -44,9 +34,9 @@ class _LoginScreenState extends State<LoginScreen> {
         context,
       ).showSnackBar(SnackBar(content: Text('Login Success...')));
     } else {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(response.responseData['data'])));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(authProvider.errorMessage ?? 'Login Failed')),
+      );
     }
   }
 

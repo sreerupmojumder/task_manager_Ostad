@@ -1,16 +1,13 @@
 import 'dart:convert';
-
 import 'package:flutter/material.dart';
 import 'package:task_manager_ostad_m12/data/model/api_response.dart';
 import 'package:task_manager_ostad_m12/data/model/task_model.dart';
 import 'package:task_manager_ostad_m12/data/service/api_caller.dart';
-import 'package:task_manager_ostad_m12/screens/task_all_screen.dart';
 import 'package:task_manager_ostad_m12/screens/task_canceled_screen.dart';
 import 'package:task_manager_ostad_m12/screens/task_completed_screen.dart';
 import 'package:task_manager_ostad_m12/screens/task_new_screen.dart';
 import 'package:task_manager_ostad_m12/screens/task_progress_screen.dart';
 import 'package:task_manager_ostad_m12/utils/urls.dart';
-import 'package:task_manager_ostad_m12/widgets/task_card_model.dart';
 
 class CategoriesScreen extends StatefulWidget {
   const CategoriesScreen({super.key});
