@@ -39,6 +39,8 @@ dependencies:
   pin_code_text_field: ^1.8.0
   blue_thermal_printer: ^1.2.3
   provider: ^6.1.5+1
+  firebase_core: ^4.13.0
+  cloud_firestore: ^6.8.0
 
 
 dev_dependencies:

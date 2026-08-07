@@ -1,10 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:task_manager_ostad_m12/module_16/score_page.dart';
 import 'package:task_manager_ostad_m12/provider/auth_provider.dart';
 import 'package:task_manager_ostad_m12/provider/task_provider.dart';
 import 'package:task_manager_ostad_m12/screens/splash_screen.dart';
 
-void main() {
+import 'package:firebase_core/firebase_core.dart';
+import 'firebase_options.dart';
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   runApp(const MyApp());
 }
 
@@ -14,8 +21,8 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
-        ChangeNotifierProvider(create: (_) => AuthProvider(),),
-        ChangeNotifierProvider(create: (_) => TaskProvider(),),
+        ChangeNotifierProvider(create: (_) => AuthProvider()),
+        ChangeNotifierProvider(create: (_) => TaskProvider()),
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
@@ -33,7 +40,7 @@ class MyApp extends StatelessWidget {
               fontSize: 14,
               fontWeight: FontWeight.bold,
             ),
-      
+
             titleSmall: TextStyle(color: Colors.grey.shade600, fontSize: 14),
           ),
           floatingActionButtonTheme: FloatingActionButtonThemeData(
@@ -42,12 +49,12 @@ class MyApp extends StatelessWidget {
             iconSize: 22,
             shape: CircleBorder(),
           ),
-      
+
           iconTheme: IconThemeData(color: Colors.white),
-      
-          colorScheme: .fromSeed(seedColor: Colors.green),
+
+          colorScheme: ColorScheme.fromSeed(seedColor: Colors.green),
         ),
-        home: SplashScreen(),
+        home: ScorePage(),
       ),
     );
   }
